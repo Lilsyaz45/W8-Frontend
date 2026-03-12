@@ -24,6 +24,28 @@ const ORDERS = [
 export default function App() {
   const [orders, setOrders] = React.useState(ORDERS);
 
+  const calculateTotal = () => {
+    let total = 0;
+    for (let order of orders) {
+      total += order.price * order.quantity;
+    }
+    return total.toFixed(1);
+  };
+
+  const handleQuantityChange = (index, newQuantity) => {
+  const updatedOrders = orders.map((order, i) => {
+    if (i === index) {
+      return { ...order, quantity: newQuantity };
+    }
+    return order;
+  });
+  
+  setOrders(updatedOrders);
+};
+
+    
+
+
   return (
     <>
       <header>
@@ -31,10 +53,18 @@ export default function App() {
       </header>
 
       <div className="order-list">
-        <OrderCard></OrderCard>
+        {orders.map((order, index) => (
+        <OrderCard
+          key = {index}
+          product = {order.product}
+          price = {order.price}
+          quantity = {order.quantity}
+          onQuantityChange = {(newQuantity) => handleQuantityChange(index, newQuantity)}
+        ></OrderCard>
+        ))} 
       </div>
 
-      <CheckoutButton total="TODO"></CheckoutButton>
+      <CheckoutButton total={calculateTotal()}></CheckoutButton>
     </>
   );
 }
